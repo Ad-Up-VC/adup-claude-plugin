@@ -41,7 +41,7 @@ direct HTTP calls** any more â€” everything a skill needs is a connector tool â€
 is gone along with `ADUP_GATEWAY_BASE`; `/adup:setup` / `/adup:reset` clear leftovers. Testing
 another environment = a hand-added connector against that gateway (`claude mcp add --transport
 http adup-staging https://gateway-staging.adup.io/mcp`), which signs in against that environment's
-portal. `gateway.kodeia.com` is **dev**, not staging.
+portal.
 
 The gateway's base `/mcp` connector AGGREGATES every connected platform's tools for
 the active shop, namespaced `platform__tool` (e.g. `facebook__get_campaigns`,
