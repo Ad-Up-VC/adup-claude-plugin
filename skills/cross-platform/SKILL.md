@@ -36,7 +36,24 @@ google_ads__get_google_ads_campaign_performance(start_date="YYYY-MM-DD", end_dat
 
 # LinkedIn Ads (if connected)
 linkedin__get_ad_analytics(shop_slug="<slug>", ...)
+
+# TikTok Ads (if connected) — all campaigns when campaign_ids is left out
+tiktok__get_tiktok_campaign_reports(start_date="YYYY-MM-DD", end_date="YYYY-MM-DD", shop_slug="<slug>")
+
+# Snapchat Ads (if connected)
+snapchat__get_snapchat_campaigns(shop_slug="<slug>")
+# then, per campaign from the list above (stats are per entity — there is no account-wide call):
+snapchat__get_snapchat_stats(
+  shop_slug="<slug>",
+  entity_type="campaign",
+  entity_id="<campaign id>",
+  granularity="TOTAL",
+  start_time="<YYYY-MM-DD>T00:00:00.000<+HH:MM>",   # ISO-8601 with the ad account's UTC offset
+  end_time="<YYYY-MM-DD>T00:00:00.000<+HH:MM>",
+  fields=["impressions", "swipes", "spend", "conversion_purchases", "conversion_purchases_value"]
+)
 ```
+Snapchat Ads IS available via MCP under the `snapchat__` prefix. Sum the campaigns for the platform row. `spend` comes back in currency units (already converted from micros); `swipes` are Snapchat's clicks. Leave `fields` out to get the default set (impressions, swipes, spend, video_views); conversion fields only return data when the Snap Pixel or Conversions API is set up — show "—" when they are missing. Times must start on a day boundary in the ad account's timezone; if Snapchat rejects the offset, retry with the offset it names. Skip campaigns that had no delivery in the period.
 
 ### 2. Analytics (if GA4 connected)
 ```
@@ -57,10 +74,11 @@ ga4__get_user_acquisition(user_prompt="sessions by channel", time_range={"since"
 ### Investment
 | Platform | Spend | Share |
 |----------|-------|-------|
-| Google Ads | €7,241 | 47% |
-| Facebook Ads | €6,339 | 41% |
+| Google Ads | €7,241 | 44% |
+| Facebook Ads | €6,339 | 38% |
 | LinkedIn Ads | €1,742 | 11% |
-| **Total** | **€15,322** | **100%** |
+| Snapchat Ads | €1,180 | 7% |
+| **Total** | **€16,502** | **100%** |
 
 ### Performance by Platform
 | Platform | Spend | Conv./Leads | CPA/CPL | ROAS |
@@ -68,6 +86,7 @@ ga4__get_user_acquisition(user_prompt="sessions by channel", time_range={"since"
 | Google Ads | €7,241 | 597 | €12.13 | 4.2x |
 | Facebook Ads | €6,339 | 187 | €33.90 | 3.1x |
 | LinkedIn Ads | €1,742 | 28 leads | €62.21 | — |
+| Snapchat Ads | €1,180 | 41 | €28.78 | 2.2x |
 
 ### GA4 Revenue Attribution
 | Channel | Revenue | ROAS |
@@ -75,7 +94,7 @@ ga4__get_user_acquisition(user_prompt="sessions by channel", time_range={"since"
 | google / cpc | €30,430 | 4.2x |
 | facebook / cpc | €19,680 | 3.1x |
 
-**Blended paid ROAS**: 3.3x | **Total paid revenue**: €50,110
+**Blended paid ROAS**: 3.0x | **Total paid revenue**: €50,110
 
 ### Key Insights
 1. Google Ads leads on ROAS (4.2x) — highest ROI channel, scale budget here
