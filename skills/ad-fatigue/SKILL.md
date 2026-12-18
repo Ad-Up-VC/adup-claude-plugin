@@ -168,19 +168,16 @@ TikTok exposes native `frequency` and `reach` metrics. The same full 10-step alg
 
 TikTok report tools ARE available via MCP under the `tiktok__` prefix — `tiktok__get_tiktok_account_reports`, `tiktok__get_tiktok_campaign_reports`, `tiktok__get_tiktok_adgroup_reports`, `tiktok__get_tiktok_ad_reports`, and `tiktok__get_tiktok_video_reports`. Pull account-level and daily campaign-level data with frequency, CTR, CPC, and CPM metrics for D-3 to D-1:
 
-The report tools are **ID-scoped**: `tiktok__get_tiktok_campaign_reports` requires `campaign_ids`, and `tiktok__get_tiktok_ad_reports` requires `ad_ids`. There is no "all campaigns" mode — fetch the IDs first, then report on them:
+`tiktok__get_tiktok_campaign_reports` needs only `start_date` and `end_date`: without `campaign_ids` it reports on every campaign of the advertiser. `tiktok__get_tiktok_ad_reports` is still ID-scoped and requires `ad_ids` (from `tiktok__get_tiktok_ads`) for an ad-level drill-down:
 
 ```
-# 1. Get the campaign IDs (no IDs needed for this one)
-tiktok__get_tiktok_campaigns(shop_slug="<slug>")
-
-# 2. Report on them — campaign_ids, start_date and end_date are ALL required
+# All campaigns — start_date and end_date are the only required arguments
 tiktok__get_tiktok_campaign_reports(
   shop_slug="<slug>",
-  campaign_ids=["<id1>", "<id2>", ...],   # from step 1
   start_date="D-3",
   end_date="D-1"
 )
+# Optional: campaign_ids=["<id1>", ...] (from tiktok__get_tiktok_campaigns) to narrow it
 ```
 
 Ignore campaigns with zero spend on D-1.

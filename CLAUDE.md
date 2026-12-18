@@ -41,7 +41,7 @@ direct HTTP calls** any more — everything a skill needs is a connector tool �
 is gone along with `ADUP_GATEWAY_BASE`; `/adup:setup` / `/adup:reset` clear leftovers. Testing
 another environment = a hand-added connector against that gateway (`claude mcp add --transport
 http adup-staging https://gateway-staging.adup.io/mcp`), which signs in against that environment's
-portal. `gateway.kodeia.com` is **dev**, not staging.
+portal.
 
 The gateway's base `/mcp` connector AGGREGATES every connected platform's tools for
 the active shop, namespaced `platform__tool` (e.g. `facebook__get_campaigns`,
@@ -124,12 +124,12 @@ shapes trip people up, because sibling tools disagree:
   `facebook__analyze_creative_performance` and `facebook__detect_ad_fatigue` take
   `lookback_days`, `facebook__get_budget_pacing` takes a `date_range` **string**
   (`"this_month"`, `"last_30d"`, `"this_week"`). Never assume; check the schema.
-- **TikTok report tools are ID-scoped and have no "all" mode.**
-  `tiktok__get_tiktok_campaign_reports` requires `campaign_ids`, and
-  `tiktok__get_tiktok_ad_reports` requires `ad_ids` — along with `start_date` and
-  `end_date`. Fetch the IDs first (`tiktok__get_tiktok_campaigns` /
-  `tiktok__get_tiktok_ads`), then report on them. Calling them with only a date
-  range fails validation.
+- **TikTok campaign reports cover every campaign by default.**
+  `tiktok__get_tiktok_campaign_reports` requires only `start_date` and `end_date`;
+  without `campaign_ids` it reports on all campaigns of the advertiser, and with it
+  only on those. `tiktok__get_tiktok_ad_reports` and `..._adgroup_reports` are still
+  ID-scoped: they require `ad_ids` / `adgroup_ids` plus the dates, so fetch the IDs
+  first (`tiktok__get_tiktok_ads`).
 - **Every `propose_*` write tool requires `reasoning`** — plus the entity it acts
   on (`entity_type` + `entity_id`, or `campaign_id` / `adset_id` / `ad_group_id` /
   `creative_id` depending on the tool) and the new value (`new_budget`,
