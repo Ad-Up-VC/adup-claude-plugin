@@ -62,7 +62,7 @@ plus `totals` and a `conventions` block.
 - B2B-heavy brands: the ShopifyQL analytics tools cannot split B2B. If the brand needs a B2C-only
   figure, take revenue from `shopify__get_sales_summary(b2b="exclude")` for the account total and
   note that the per-market split still includes B2B.
-- POS vs online (Oro Jewels): `shopify__get_sales_analytics(group_by="sales_channel")` separates
+- POS vs online (a store that also sells in a physical shop): `shopify__get_sales_analytics(group_by="sales_channel")` separates
   them. A Gross-Sales ROAS that mixes POS revenue with online ad spend must say so explicitly.
 
 ## Step 2 — Spend per market (per platform, geo-native)
@@ -183,20 +183,20 @@ paragraph rather than re-explaining it per client:
 > not removed from platform-reported revenue at all, and POS revenue exists only in Shopify. A gap
 > is expected and is not an error in either system.
 
-**Deviation flag:** if the brand tracks a third-party revenue figure (Upfront: Northbeam;
-Oro Jewels/Sjumo: Triple Whale), compare it to Shopify and flag a difference above **5 %** as
+**Deviation flag:** if the brand tracks a third-party revenue figure (for example in Northbeam or
+Triple Whale), compare it to Shopify and flag a difference above **5 %** as
 worth investigating — below that, state it and move on.
 
-## Named brand notes
+## Brand patterns
 
-- **Menyard** — KPI 2 is blended ROAS per market from Meta + TikTok. Use the geo breakdowns above;
+- **A brand whose KPI is blended ROAS per market from Meta + TikTok** — use the geo breakdowns above;
   the old campaign-name matching is the fallback only. B2B orders can be excluded from the account
   revenue via `shopify__get_sales_summary(b2b="exclude")` — say when a figure is B2C-only.
-- **Oro Jewels** — Gross Sales ROAS includes POS. Separate POS from online with
+- **A store that also sells in a physical shop** — Gross Sales ROAS includes POS. Separate POS from online with
   `group_by="sales_channel"` and state which is in the numerator.
-- **Sjumo** — Triple Whale Total Sales ≠ Shopify. Use the reconciliation paragraph; do not
+- **A brand that uses a third-party attribution tool (e.g. Triple Whale)** — its Total Sales ≠ Shopify. Use the reconciliation paragraph; do not
   reconcile the two into one number.
-- **Upfront** — check Shopify against Northbeam, flag >5 %.
+- **A brand that tracks revenue in Northbeam** — check Shopify against Northbeam, flag >5 %.
 
 ## Guardrails
 

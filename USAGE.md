@@ -201,11 +201,11 @@ Other things that bite:
   serving statuses); on an account with 50+ campaigns that is more than a Claude Code session
   accepts from one tool call. Pass `verbose=true` only together with `status` or a `limit` of
   about 20.
-- **TikTok report tools are ID-scoped and have no "all" mode.**
-  `tiktok__get_tiktok_campaign_reports` requires `campaign_ids`;
-  `tiktok__get_tiktok_ad_reports` requires `ad_ids`. Fetch the IDs first
-  (`tiktok__get_tiktok_campaigns` / `..._ads`), then report on them. A date range alone fails
-  validation.
+- **TikTok campaign reports cover every campaign by default.**
+  `tiktok__get_tiktok_campaign_reports` needs only `start_date` and `end_date`; leave out
+  `campaign_ids` to get all campaigns of the advertiser, or pass it to narrow the report.
+  `tiktok__get_tiktok_ad_reports` (and `..._adgroup_reports`) are still ID-scoped: they require
+  `ad_ids` (`adgroup_ids`), so fetch those first with `tiktok__get_tiktok_ads`.
 
 ---
 
